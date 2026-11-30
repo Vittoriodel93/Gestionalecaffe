@@ -11,6 +11,7 @@ L'applicazione è una web app statica: aprire `index.html` in un browser oppure 
 - Dashboard con riepilogo di magazzino, vendite e prodotti sotto scorta.
 - Catalogo prodotti con categorie, codici, barcode, prezzi, IVA, unità di misura e scorta minima.
 - Carico e scarico manuale con storico movimenti e controllo della giacenza disponibile.
+- Acquisti fornitori: registrazione ordini, DDT e fatture di acquisto; gli ordini restano in attesa e la merce viene caricata automaticamente alla ricezione.
 - Anagrafiche clienti e fornitori con dati fiscali e recapiti.
 - Registrazione vendite con scarico automatico del magazzino.
 - Fatture e DDT dimostrativi con anteprima stampabile e funzione Stampa / Salva PDF.
@@ -24,12 +25,12 @@ Non è richiesta una compilazione: pubblicare la cartella principale come sito s
 
 ## Limiti della versione demo
 
-Questa versione è un prototipo front-end e non sostituisce un gestionale fiscale in produzione. I dati restano nel browser/dispositivo utilizzato e non sono condivisi tra postazioni. Le fatture generate sono anteprime dimostrative, non fatture elettroniche XML: per l'invio allo SDI servono backend, dati fiscali completi e integrazione con un intermediario/servizio autorizzato. Non sono ancora implementati database SQL, multiutenza, sincronizzazione cloud, acquisti/DDT fornitori con carico automatico, lotti/scadenze e permessi.
+Questa versione è un prototipo front-end e non sostituisce un gestionale fiscale in produzione. I dati restano nel browser/dispositivo utilizzato e non sono condivisi tra postazioni. Le fatture generate sono anteprime dimostrative, non fatture elettroniche XML: per l'invio allo SDI servono backend, dati fiscali completi e integrazione con un intermediario/servizio autorizzato. Non sono ancora implementati database SQL, multiutenza, sincronizzazione cloud, gestione lotti/scadenze, permessi e ciclo acquisti completo multi-riga con riconciliazione documentale.
 
 ## Sviluppi successivi
 
 1. Backend e database SQL con backup automatici.
-2. Ciclo acquisti: ordini, DDT e fatture fornitori con carico automatico e riconciliazione righe.
+2. Completare il ciclo acquisti con documenti multi-riga, riconciliazione ordine/DDT/fattura e gestione resi al fornitore.
 3. Ciclo vendite completo, resi, note di credito, scadenzario e pagamenti parziali.
 4. Fatturazione elettronica tramite provider SDI.
 5. Più punti vendita e magazzini separati, utenti e ruoli.
