@@ -97,17 +97,8 @@ const DEMO_AUTH_KEY='caffegest_demo_admin_auth';
 function loginDemo(e){e.preventDefault();const user=document.getElementById('demo-user').value.trim();const pass=document.getElementById('demo-password').value;const error=document.getElementById('login-error');if(user==='admin'&&pass==='admin'){sessionStorage.setItem(DEMO_AUTH_KEY,'1');document.body.classList.add('authenticated');document.getElementById('login-screen').classList.add('hidden');error.textContent='';}else{error.textContent='Credenziali non corrette. Riprova.';document.getElementById('demo-password').value='';}}
 function logoutDemo(){sessionStorage.removeItem(DEMO_AUTH_KEY);document.body.classList.remove('authenticated');document.getElementById('login-screen').classList.remove('hidden');document.getElementById('demo-password').value='';}
 if(sessionStorage.getItem(DEMO_AUTH_KEY)==='1'){document.body.classList.add('authenticated');document.getElementById('login-screen').classList.add('hidden');}
-const KEY='caffegest_v01';
-const seed={products:[
-{id:1,code:'CAF-001',name:'Miscela Bar Classica 1 kg',category:'Caffè in grani',unit:'pz',cost:12.5,price:19.9,qty:24,min:6,vat:10,barcode:''},
-{id:2,code:'CAF-002',name:'Caffè macinato 250 g',category:'Caffè macinato',unit:'pz',cost:3.2,price:5.5,qty:18,min:8,vat:10,barcode:''},
-{id:3,code:'CAP-001',name:'Capsule compatibili 100 pz',category:'Capsule e cialde',unit:'conf',cost:14,price:22,qty:5,min:8,vat:10,barcode:''},
-{id:4,code:'ACC-001',name:'Montalatte elettrico',category:'Macchine e accessori',unit:'pz',cost:18,price:29.9,qty:7,min:2,vat:22,barcode:''},
-{id:5,code:'CON-001',name:'Bicchieri carta 100 pz',category:'Consumabili',unit:'conf',cost:2.4,price:4.5,qty:36,min:10,vat:22,barcode:''}],
-customers:[{id:1,name:'Cliente banco',vat:'',tax:'',phone:'',email:'',address:'',cap:'',city:'',province:'',country:'Italia'}],
-suppliers:[{id:1,name:'Torrefazione Esempio S.r.l.',vat:'IT01234567890',tax:'',phone:'091 000000',email:'ordini@esempio.it',address:'Via del Caffè 10',cap:'90100',city:'Palermo',province:'PA',country:'Italia'}],
-movements:[{id:1,date:new Date().toISOString(),type:'Carico',productId:1,qty:24,reason:'Carico iniziale demo',ref:'INV-START'},{id:2,date:new Date().toISOString(),type:'Carico',productId:2,qty:18,reason:'Carico iniziale demo',ref:'INV-START'},{id:3,date:new Date().toISOString(),type:'Carico',productId:3,qty:5,reason:'Carico iniziale demo',ref:'INV-START'}],
-sales:[],purchases:[],invoices:[],payments:[],settings:{name:'',vat:'',tax:'',address:'',cap:'',city:'',email:'',phone:''},seq:1};
+const KEY='caffegest_v02';
+const seed={products:[],customers:[],suppliers:[],movements:[],sales:[],purchases:[],invoices:[],payments:[],settings:{name:'',vat:'',tax:'',address:'',cap:'',city:'',email:'',phone:''},seq:1};
 let db=load();
 function load(){try{let saved=JSON.parse(localStorage.getItem(KEY));if(!saved)return structuredClone(seed);return {...structuredClone(seed),...saved,products:Array.isArray(saved.products)?saved.products:[],customers:Array.isArray(saved.customers)?saved.customers:[],suppliers:Array.isArray(saved.suppliers)?saved.suppliers:[],movements:Array.isArray(saved.movements)?saved.movements:[],sales:Array.isArray(saved.sales)?saved.sales:[],purchases:Array.isArray(saved.purchases)?saved.purchases:[],invoices:Array.isArray(saved.invoices)?saved.invoices:[],payments:Array.isArray(saved.payments)?saved.payments:[],settings:{...seed.settings,...(saved.settings||{})}}}catch(e){return structuredClone(seed)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
