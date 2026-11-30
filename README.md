@@ -4,9 +4,9 @@ Gestionale web per negozi di caffè, rivenditori, torrefazioni e distributori.
 
 ## Demo
 
-L'applicazione è una web app statica: aprire `index.html` in un browser oppure pubblicare la root del repository su Netlify.
+Il repository contiene una pagina di presentazione (`index.html`) e la demo interattiva in `demo/index.html`. Pubblicare la root del repository su Netlify (publish directory `.`); la demo sarà raggiungibile da `/demo/`.
 
-## Funzioni presenti nella demo
+## Pagina di presentazione\n\nLa homepage presenta CaffèGest, le principali aree funzionali e un collegamento diretto alla demo. La grafica è responsive e non richiede risorse esterne.\n\n## Funzioni presenti nella demo
 
 - Dashboard con riepilogo di magazzino, vendite e prodotti sotto scorta.
 - Catalogo prodotti con categorie, codici, barcode, prezzi, IVA, unità di misura e scorta minima.
