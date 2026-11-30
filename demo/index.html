@@ -30,8 +30,33 @@ th{background:#f8f7f5}
 .demo-ribbon strong{font-size:12px}
 .demo-ribbon a{color:#75492e;font-weight:800;text-decoration:none}
 @media(max-width:720px){.demo-ribbon{align-items:flex-start;flex-direction:column}.topbar{height:64px}}
+
+.login-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 75% 15%,#4c3a2f 0,transparent 36%),linear-gradient(145deg,#17232d,#253440);color:#17232d}
+body:not(.authenticated) .app{visibility:hidden}
+.login-card{width:min(420px,100%);background:#fff;border:1px solid #ffffff44;border-radius:20px;padding:34px;box-shadow:0 28px 90px #0005}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.login-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#d9a77d,#89512f);color:#fff;font-size:25px;font-weight:900}
+.login-brand strong{font-size:20px;letter-spacing:-.4px}.login-brand small{display:block;color:#83909a;font-size:10px;letter-spacing:1px}
+.login-card h1{font-size:23px;letter-spacing:-.7px;margin:0 0 6px}.login-card p{color:#75808c;font-size:12px;margin:0 0 22px}
+.login-card .field{margin:13px 0}.login-card .field label{font-size:12px}.login-card .field input{padding:12px;border-radius:9px}
+.login-submit{width:100%;margin-top:8px;padding:12px;border:0;border-radius:9px;background:#9a6038;color:#fff;font-weight:800}
+.login-error{min-height:18px;color:#c34d4d;font-size:11px;margin:9px 0 0}
+.login-foot{text-align:center;color:#98a1a8;font-size:10px;margin-top:20px}
 </style></head>
-<body><div class="app">
+<body>
+<div class="login-screen" id="login-screen">
+ <form class="login-card" onsubmit="loginDemo(event)">
+  <div class="login-brand"><div class="login-mark">C</div><div><strong>CaffèGest</strong><small>AREA DIMOSTRATIVA</small></div></div>
+  <h1>Accedi alla demo</h1>
+  <p>Inserisci le credenziali dimostrative per entrare nel gestionale.</p>
+  <div class="field"><label for="demo-user">Nome utente</label><input id="demo-user" name="username" autocomplete="username" placeholder="Nome utente" required></div>
+  <div class="field"><label for="demo-password">Password</label><input id="demo-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required></div>
+  <button class="login-submit" type="submit">Accedi al gestionale →</button>
+  <div class="login-error" id="login-error" role="alert"></div>
+  <div class="login-foot">Accesso demo · CaffèGest</div>
+ </form>
+</div>
+<div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">C</div><div><strong>CaffèGest</strong><small>GESTIONE ATTIVITÀ</small></div></div>
 <div class="navlabel">Principale</div><nav class="nav">
 <button class="active" data-view="dashboard"><span class="ico">▦</span>Dashboard</button>
@@ -48,7 +73,7 @@ th{background:#f8f7f5}
 <button data-view="reports"><span class="ico">▥</span>Statistiche</button>
 <button data-view="settings"><span class="ico">⚙</span>Impostazioni</button></nav>
 <div class="sidefoot">CaffèGest · Demo aggiornata 0.2<br>Gestionale per negozi e torrefazioni</div></aside>
-<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="btn mobilemenu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="crumb">Workspace / <b id="crumb">Dashboard</b></div></div><div class="topright"><a href="/" class="muted" style="font-size:11px;text-decoration:none;font-weight:700">Sito CaffèGest ↗</a><span class="muted" style="font-size:11px" id="today"></span><div class="avatar">CG</div></div></header>
+<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="btn mobilemenu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="crumb">Workspace / <b id="crumb">Dashboard</b></div></div><div class="topright"><a href="/" class="muted" style="font-size:11px;text-decoration:none;font-weight:700">Sito CaffèGest ↗</a><span class="muted" style="font-size:11px" id="today"></span><div class="avatar">AD</div><button class="btn" onclick="logoutDemo()">Esci</button></div></header>
 <div class="content">
 <div class="demo-ribbon"><div><strong>Modalità demo · CaffèGest</strong><br><span>I dati inseriti restano salvati in questo browser. Usa il backup per trasferirli.</span></div><a href="/">Scopri il progetto →</a></div>
 <section class="view active" id="view-dashboard"><div class="pagehead"><div><h1>Buongiorno 👋</h1><p>Ecco una panoramica della tua attività.</p></div><div class="actions"><button class="btn" onclick="exportData()">Esporta dati</button><button class="btn primary" onclick="openModal('sale')">＋ Nuova vendita</button></div></div>
@@ -68,6 +93,10 @@ th{background:#f8f7f5}
 </div></main></div>
 <div id="modal-root"></div>
 <script>
+const DEMO_AUTH_KEY='caffegest_demo_admin_auth';
+function loginDemo(e){e.preventDefault();const user=document.getElementById('demo-user').value.trim();const pass=document.getElementById('demo-password').value;const error=document.getElementById('login-error');if(user==='admin'&&pass==='admin'){sessionStorage.setItem(DEMO_AUTH_KEY,'1');document.body.classList.add('authenticated');document.getElementById('login-screen').classList.add('hidden');error.textContent='';}else{error.textContent='Credenziali non corrette. Riprova.';document.getElementById('demo-password').value='';}}
+function logoutDemo(){sessionStorage.removeItem(DEMO_AUTH_KEY);document.body.classList.remove('authenticated');document.getElementById('login-screen').classList.remove('hidden');document.getElementById('demo-password').value='';}
+if(sessionStorage.getItem(DEMO_AUTH_KEY)==='1'){document.body.classList.add('authenticated');document.getElementById('login-screen').classList.add('hidden');}
 const KEY='caffegest_v01';
 const seed={products:[
 {id:1,code:'CAF-001',name:'Miscela Bar Classica 1 kg',category:'Caffè in grani',unit:'pz',cost:12.5,price:19.9,qty:24,min:6,vat:10,barcode:''},
